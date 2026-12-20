@@ -9,7 +9,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-[🚀 Demo Aplikasi](#-demo--tautan) · [📓 Notebook](TA10_Farmakokinetik_StiffODE.ipynb) · [🎥 Video Penjelasan](#-demo--tautan)
+[🚀 Demo Aplikasi](#-demo--tautan)
 
 </div>
 
@@ -17,37 +17,37 @@
 
 ## 📌 Tentang Proyek
 
-Proyek ini adalah **Tugas Akhir 10 (TA-10)** mata kuliah **Pemodelan dan Simulasi** (Modul 11: *Stiff ODE Solvers*).
+Proyek ini adalah **Tugas Akhir 10 (TA-10)** mata kuliah **Pemodelan dan Simulasi** (Modul 11: _Stiff ODE Solvers_).
 
-Tujuannya membuktikan secara empiris bahwa metode eksplisit biasa (Euler dan RK4) **gagal** pada persamaan diferensial kaku, sedangkan *stiff solver* implisit (Radau, BDF, LSODA) menyelesaikannya dengan cepat dan akurat.
+Tujuannya membuktikan secara empiris bahwa metode eksplisit biasa (Euler dan RK4) **gagal** pada persamaan diferensial kaku, sedangkan _stiff solver_ implisit (Radau, BDF, LSODA) menyelesaikannya dengan cepat dan akurat.
 
-| | |
-|---|---|
-| **Nama** | Parhan Akbar |
-| **NIM** | *(isi NIM)* |
-| **Mata Kuliah** | Pemodelan dan Simulasi |
+|                    |                                       |
+| ------------------ | ------------------------------------- |
+| **Nama**           | Soni Moch Leviansyah                  |
+| **NIM**            | _301240030_                           |
+| **Mata Kuliah**    | Pemodelan dan Simulasi                |
 | **Dosen Pengampu** | Mohammad Bayu Anggara, S.Kom., M.Kom. |
-| **Semester** | 5 |
-| **Sifat Tugas** | Individu |
+| **Semester**       | 5                                     |
+| **Sifat Tugas**    | Individu                              |
 
 ---
 
 ## 🧪 Studi Kasus: Farmakokinetik Obat Oral
 
-Obat yang diminum **terserap sangat cepat** di saluran cerna (hitungan menit), tetapi **dibuang tubuh sangat lambat** (hitungan jam). Dua proses dengan skala waktu yang berbeda jauh inilah yang membuat sistem menjadi *kaku*.
+Obat yang diminum **terserap sangat cepat** di saluran cerna (hitungan menit), tetapi **dibuang tubuh sangat lambat** (hitungan jam). Dua proses dengan skala waktu yang berbeda jauh inilah yang membuat sistem menjadi _kaku_.
 
 ### Model dua kompartemen
 
 $$\frac{dA}{dt} = -k_a A \qquad\qquad \frac{dC}{dt} = \frac{k_a A}{V} - k_e C$$
 
-| Simbol | Arti | Nilai |
-|---|---|---|
-| $A$ | Jumlah obat di saluran cerna | mg |
-| $C$ | Konsentrasi obat di darah | mg/L |
-| $k_a$ | Laju absorpsi | 500 /jam |
-| $k_e$ | Laju eliminasi | 0,05 /jam |
-| $V$ | Volume distribusi | 40 L |
-| Dosis | Dosis awal ($A_0$) | 500 mg |
+| Simbol | Arti                         | Nilai     |
+| ------ | ---------------------------- | --------- |
+| $A$    | Jumlah obat di saluran cerna | mg        |
+| $C$    | Konsentrasi obat di darah    | mg/L      |
+| $k_a$  | Laju absorpsi                | 500 /jam  |
+| $k_e$  | Laju eliminasi               | 0,05 /jam |
+| $V$    | Volume distribusi            | 40 L      |
+| Dosis  | Dosis awal ($A_0$)           | 500 mg    |
 
 > Parameter di atas adalah nilai ilustrasi yang sengaja dipilih agar sistem kaku.
 
@@ -75,12 +75,12 @@ Dengan $h = 0{,}01$ dan $k_a = 500$:
 
 $$|1 - 500 \times 0{,}01| = |1 - 5| = 4 > 1 \;\Rightarrow\; \text{galat naik 4× tiap langkah}$$
 
-| Metode | Batas stabil | Dipakai | Hasil |
-|---|---|---|---|
-| Euler eksplisit | $h < 2/k_a = 0{,}0040$ | $h = 0{,}01$ | 💥 Meledak |
-| RK4 eksplisit | $h < 2{,}785/k_a = 0{,}0056$ | $h = 0{,}01$ | 💥 Meledak |
+| Metode          | Batas stabil                 | Dipakai      | Hasil      |
+| --------------- | ---------------------------- | ------------ | ---------- |
+| Euler eksplisit | $h < 2/k_a = 0{,}0040$       | $h = 0{,}01$ | 💥 Meledak |
+| RK4 eksplisit   | $h < 2{,}785/k_a = 0{,}0056$ | $h = 0{,}01$ | 💥 Meledak |
 
-Titik $h\lambda = -5$ berada **di luar *stability region*** kedua metode. Padahal komponen cepat $e^{-500t}$ sudah hilang dalam hitungan detik, tetapi tetap memaksa langkah sangat kecil sepanjang simulasi.
+Titik $h\lambda = -5$ berada **di luar _stability region_** kedua metode. Padahal komponen cepat $e^{-500t}$ sudah hilang dalam hitungan detik, tetapi tetap memaksa langkah sangat kecil sepanjang simulasi.
 
 ---
 
@@ -88,15 +88,15 @@ Titik $h\lambda = -5$ berada **di luar *stability region*** kedua metode. Padaha
 
 Simulasi 240 jam, toleransi `rtol=1e-6`, `atol=1e-9`.
 
-| Metode Solver | Waktu (detik) | nfev | Status |
-|---|---:|---:|---|
-| Euler eksplisit (h = 0,01) | 0,06 | 48.000 | ❌ Gagal (meledak) |
-| RK4 manual (h = 0,01) | 0,29 | 96.000 | ❌ Gagal (meledak) |
-| Euler eksplisit (h = 0,001) | 0,52 | 480.000 | ⚠️ Stabil tapi tidak akurat (galat maks 1,47 mg/L) |
-| `solve_ivp` **RK45** | 1,22 | 254.150 | ✅ Berhasil (boros) |
-| `solve_ivp` **Radau** | 0,09 | 1.929 | ✅ Berhasil |
-| `solve_ivp` **BDF** | 0,03 | 796 | ✅ Berhasil |
-| `solve_ivp` **LSODA** | 0,002 | 489 | ✅ Berhasil |
+| Metode Solver               | Waktu (detik) |    nfev | Status                                             |
+| --------------------------- | ------------: | ------: | -------------------------------------------------- |
+| Euler eksplisit (h = 0,01)  |          0,06 |  48.000 | ❌ Gagal (meledak)                                 |
+| RK4 manual (h = 0,01)       |          0,29 |  96.000 | ❌ Gagal (meledak)                                 |
+| Euler eksplisit (h = 0,001) |          0,52 | 480.000 | ⚠️ Stabil tapi tidak akurat (galat maks 1,47 mg/L) |
+| `solve_ivp` **RK45**        |          1,22 | 254.150 | ✅ Berhasil (boros)                                |
+| `solve_ivp` **Radau**       |          0,09 |   1.929 | ✅ Berhasil                                        |
+| `solve_ivp` **BDF**         |          0,03 |     796 | ✅ Berhasil                                        |
+| `solve_ivp` **LSODA**       |         0,002 |     489 | ✅ Berhasil                                        |
 
 > Waktu komputasi dapat sedikit berbeda di komputer lain, tetapi urutan dan selisih `nfev` tetap sama.
 
@@ -112,7 +112,7 @@ Metode implisit (Radau, BDF) menghitung kemiringan di titik **masa depan**, misa
 
 $$y_{n+1} = y_n + h\, f(t_{n+1}, y_{n+1})$$
 
-Persamaan ini diselesaikan di tiap langkah dengan iterasi Newton yang memakai **matriks Jacobian** $J = \partial f / \partial y$. Biaya per langkah memang lebih besar, tetapi metode ini **stabil untuk langkah yang besar** (*A-stable*), sehingga total langkahnya jauh lebih sedikit. LSODA bahkan otomatis berpindah antara metode Adams (saat kurva mulus) dan BDF (saat kaku).
+Persamaan ini diselesaikan di tiap langkah dengan iterasi Newton yang memakai **matriks Jacobian** $J = \partial f / \partial y$. Biaya per langkah memang lebih besar, tetapi metode ini **stabil untuk langkah yang besar** (_A-stable_), sehingga total langkahnya jauh lebih sedikit. LSODA bahkan otomatis berpindah antara metode Adams (saat kurva mulus) dan BDF (saat kaku).
 
 ---
 
@@ -172,19 +172,19 @@ Notebook juga bisa dibuka di **Google Colab** dengan mengunggah file `.ipynb`.
 
 ## 🔗 Demo & Tautan
 
-| | Tautan |
-|---|---|
-| 🚀 Aplikasi web (deploy) | *(tempel link Streamlit Cloud)* |
-| 🎥 Video penjelasan | *(tempel link YouTube)* |
-| 📄 Laporan | *(opsional: link laporan PDF)* |
+|                          | Tautan                          |
+| ------------------------ | ------------------------------- |
+| 🚀 Aplikasi web (deploy) | _(tempel link Streamlit Cloud)_ |
+| 🎥 Video penjelasan      | _(tempel link YouTube)_         |
+| 📄 Laporan               | _(opsional: link laporan PDF)_  |
 
 ---
 
 ## 📚 Referensi
 
-- Fronk, C., & Petzold, L. (2024). *Neural ODEs for Stiff Systems: Implicit Single-Step Methods.*
-- Thohura, B. S., & Rahman, A. (2013). *Numerical Approach for Solving Stiff Differential Equations: A Comparative Study.* 13(6).
-- Morales, L. (2021). *Python and Physics: Runge-Kutta Method.* Medium.
+- Fronk, C., & Petzold, L. (2024). _Neural ODEs for Stiff Systems: Implicit Single-Step Methods._
+- Thohura, B. S., & Rahman, A. (2013). _Numerical Approach for Solving Stiff Differential Equations: A Comparative Study._ 13(6).
+- Morales, L. (2021). _Python and Physics: Runge-Kutta Method._ Medium.
 - Dokumentasi SciPy: [`scipy.integrate.solve_ivp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html)
 - Modul Praktikum Pemodelan dan Simulasi, Modul 11: Stiff ODE Solvers.
 
